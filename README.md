@@ -4,6 +4,12 @@ A Manifest V3 **Chrome Extension** (plus standalone static **Web App** compatibl
 
 ## Screenshots
 
+### Pattern Studio Editor (Overview & Colors Used / BOM)
+![Fuse Bead Studio Pattern Editor with Retro Mushroom Buddy demo](screenshots/studio-editor.png)
+
+### Split Boards / Quadrants & Pairs Output
+![Fuse Bead Studio Boards and Splits tab showing 2x2 quadrants](screenshots/studio-splits.png)
+
 ### Side-by-Side Google Images Renders
 ![Side-by-side fuse bead renders next to Google Images results](screenshots/side-by-side.jpg)
 
