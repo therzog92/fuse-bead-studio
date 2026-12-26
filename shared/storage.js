@@ -11,8 +11,8 @@
   const DEFAULT_SETTINGS = {
     enabled: true,
     viewMode: 'split', // 'split' | 'expanded' | 'beads-only'
-    boardWidth: 29,
-    boardHeight: 29,
+    boardWidth: 52,
+    boardHeight: 52,
     maxBoards: 4,
     boardLayout: 'auto', // 'auto' | '1x1' | '2x1' | '1x2' | '2x2' | '3x2' | '2x3' | '3x3' | 'CxR'
     paletteId: 'perler',
