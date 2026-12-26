@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuse Bead Studio — Pattern Editor &amp; Board Splitter</title>
+  <link rel="icon" href="../icons/icon-48.png" type="image/png">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../icons/icon-48.png" width="28" height="28" alt="Fuse Bead Studio">
+      <div class="brand-text">
+        <h1>Fuse Bead Studio</h1>
+        <input id="patternTitle" type="text" value="My Fuse Bead Pattern" aria-label="Pattern title" title="Used for exported sheet titles and filenames">
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <button type="button" id="uploadBtn" class="btn">Upload Image</button>
+      <button type="button" id="pasteUrlBtn" class="btn">From URL</button>
+      <button type="button" id="demoBtn" class="btn">Load Demo</button>
+      <span class="divider"></span>
+      <button type="button" id="printBtn" class="btn" title="Open printable multi-page sheet">Print Sheet</button>
+      <button type="button" id="saveOverviewBtn" class="btn" title="Save stitched overview PNG with legend">Save Overview</button>
+      <button type="button" id="saveZipBtn" class="btn btn-primary" title="Download overview + all quadrants/pairs + shopping list CSV">Save All (ZIP)</button>
+    </div>
+  </header>
+
+  <div id="highResBanner" class="banner" hidden>
+    <span>Loaded Google Images thumbnail for instant editing. Want sharper edges from the original site?</span>
+    <div class="banner-actions">
+      <button type="button" id="loadHighResBtn" class="btn btn-sm btn-primary">Load High-Res Original</button>
+      <button type="button" id="dismissBannerBtn" class="btn btn-sm">Dismiss</button>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <!-- Left Settings Panel -->
+    <aside class="panel panel-left">
+      <section class="group">
+        <h2>Pegboard &amp; Stitching</h2>
+        <label class="field">
+          <span>Board Size Preset</span>
+          <select id="boardPreset"></select>
+        </label>
+        <div class="row-2">
+          <label class="field">
+            <span>Width</span>
+            <input type="number" id="boardW" min="5" max="150" value="29">
+          </label>
+          <label class="field">
+            <span>Height</span>
+            <input type="number" id="boardH" min="5" max="150" value="29">
+          </label>
+        </div>
+        <div class="row-2">
+          <label class="field">
+            <span>Max Boards</span>
+            <select id="maxBoards">
+              <option value="1">1 (Single)</option>
+              <option value="2">2 (Pair)</option>
+              <option value="3">3 Boards</option>
+              <option value="4">4 (Quadrants)</option>
+              <option value="6">6 (3×2)</option>
+              <option value="9">9 (3×3)</option>
+              <option value="12">12 Boards</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Stitch Layout</span>
+            <select id="boardLayout">
+              <option value="auto">Auto-Fit</option>
+              <option value="1x1">1×1 Single</option>
+              <option value="2x1">2×1 Pair (L/R)</option>
+              <option value="1x2">1×2 Pair (T/B)</option>
+              <option value="2x2">2×2 Quadrants</option>
+              <option value="3x2">3×2 (6 Boards)</option>
+              <option value="2x3">2×3 (6 Boards)</option>
+              <option value="3x3">3×3 (9 Boards)</option>
+              <option value="4x3">4×3 (12 Boards)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Palette &amp; Matching</h2>
+        <label class="field">
+          <span>Bead Brand Palette</span>
+          <select id="paletteId"></select>
+        </label>
+        <div class="row-2">
+          <label class="field">
+            <span>Dithering</span>
+            <select id="dither">
+              <option value="none">Solid (Clean)</option>
+              <option value="floyd">Floyd-Steinberg</option>
+              <option value="bayer">Bayer 4×4</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Max Colors</span>
+            <select id="maxColors">
+              <option value="0">All</option>
+              <option value="6">6 colors</option>
+              <option value="8">8 colors</option>
+              <option value="12">12 colors</option>
+              <option value="16">16 colors</option>
+              <option value="24">24 colors</option>
+              <option value="32">32 colors</option>
+            </select>
+          </label>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="bgRemove" checked>
+          <span>Remove solid background (flood-fill)</span>
+        </label>
+        <label class="slider-field">
+          <span>BG Tolerance <strong id="bgTolVal">28</strong></span>
+          <input type="range" id="bgTolerance" min="5" max="90" value="28">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="trimMargin" checked>
+          <span>Trim empty borders to maximize detail</span>
+        </label>
+      </section>
+
+      <section class="group">
+        <div class="group-hdr">
+          <h2>Image Adjustments</h2>
+          <button type="button" id="resetAdjBtn" class="link-btn">Reset</button>
+        </div>
+        <label class="slider-field">
+          <span>Brightness <strong id="briVal">0</strong></span>
+          <input type="range" id="brightness" min="-50" max="50" value="0">
+        </label>
+        <label class="slider-field">
+          <span>Contrast <strong id="conVal">10</strong></span>
+          <input type="range" id="contrast" min="-50" max="50" value="10">
+        </label>
+        <label class="slider-field">
+          <span>Saturation <strong id="satVal">12</strong></span>
+          <input type="range" id="saturation" min="-50" max="50" value="12">
+        </label>
+      </section>
+
+      <section class="group">
+        <h2>Render &amp; Export Style</h2>
+        <label class="field">
+          <span>Bead Style</span>
+          <select id="beadStyle">
+            <option value="round">Round Beads (Hollow)</option>
+            <option value="square">Square Pixel Grid</option>
+            <option value="flat">Flat Dots</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="showGrid" checked>
+          <span>Show grid &amp; 5-bead guides</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="showBoardLines" checked>
+          <span>Show board stitch lines (Q1/Pair)</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="showCodes">
+          <span>Show bead codes on canvas</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="lightPrint" checked>
+          <span>White print-friendly exported sheets</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="skipBlankBoards">
+          <span>Skip blank boards in ZIP / Print</span>
+        </label>
+      </section>
+    </aside>
+
+    <!-- Center Canvas & Split Boards -->
+    <section class="center-area">
+      <div class="canvas-toolbar">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-view="overview">Overview</button>
+          <button type="button" class="tab" data-view="compare">Side-by-Side</button>
+          <button type="button" class="tab" data-view="tiles">Boards / Splits</button>
+        </div>
+
+        <div class="tools" aria-label="Edit tools">
+          <button type="button" class="tool active" data-tool="view" title="Inspect & hover">Inspect</button>
+          <button type="button" class="tool" data-tool="paint" title="Paint selected bead color">Paint</button>
+          <button type="button" class="tool" data-tool="erase" title="Erase bead">Erase</button>
+          <button type="button" class="tool" data-tool="pick" title="Pick color from grid">Pick</button>
+          <button type="button" class="tool" id="undoBtn" title="Undo last edit" disabled>Undo</button>
+          <button type="button" class="tool" id="redoBtn" title="Redo edit" disabled>Redo</button>
+        </div>
+
+        <div class="zoom-ctl">
+          <button type="button" id="zoomOutBtn" class="tool" aria-label="Zoom out">−</button>
+          <span id="zoomLabel">16px</span>
+          <button type="button" id="zoomInBtn" class="tool" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <span id="statsText">Drop or upload an image — or click a bead render on Google Images!</span>
+        <span id="hoverCoord" class="coord"></span>
+      </div>
+
+      <!-- Drop zone & main viewport -->
+      <div id="viewport" class="viewport">
+        <div id="emptyDrop" class="empty-drop" hidden>
+          <h2>Drop an image here, paste with Ctrl+V, or click Upload</h2>
+          <p>Works directly with Google Images search results or standalone on your Synology NAS.</p>
+        </div>
+
+        <div id="overviewStage" class="stage">
+          <canvas id="mainCanvas"></canvas>
+        </div>
+
+        <div id="compareStage" class="stage compare-stage" hidden>
+          <figure class="compare-card">
+            <figcaption>Original Image</figcaption>
+            <img id="compareOriginalImg" alt="Original source image">
+          </figure>
+          <figure class="compare-card">
+            <figcaption>Fuse Bead Render</figcaption>
+            <canvas id="compareBeadCanvas"></canvas>
+          </figure>
+        </div>
+
+        <div id="tilesStage" class="stage tiles-stage" hidden>
+          <div class="tiles-header">
+            <div>
+              <h2 id="tilesTitle">Split Boards</h2>
+              <p id="tilesSubtitle">Save individual quadrants or pairs, each with coordinate rulers and stitch edge labels.</p>
+            </div>
+            <div class="tiles-header-btns">
+              <button type="button" id="downloadAllIndividualBtn" class="btn">Save Each PNG</button>
+              <button type="button" id="downloadTilesZipBtn" class="btn btn-primary">Download All (ZIP)</button>
+            </div>
+          </div>
+          <div id="tilesGrid" class="tiles-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Shopping List / BOM Sidebar -->
+    <aside class="panel panel-right">
+      <div class="bom-hdr">
+        <div>
+          <h2>Colors Used</h2>
+          <p id="bomMeta">Click a color to highlight &amp; paint</p>
+        </div>
+        <button type="button" id="exportCsvBtn" class="btn btn-sm">CSV</button>
+      </div>
+
+      <div class="active-paint-bar">
+        <span id="activeSwatch" class="swatch"></span>
+        <div class="active-paint-text">
+          <strong id="activeColorCode">—</strong>
+          <span id="activeColorName">No brush selected</span>
+        </div>
+        <button type="button" id="clearHighlightBtn" class="link-btn" hidden>Show All</button>
+      </div>
+
+      <ul id="bomList" class="bom-list"></ul>
+
+      <div class="palette-drawer">
+        <h3>Add Any Brand Color</h3>
+        <div id="paletteSwatches" class="swatch-grid"></div>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="urlDialog" class="dialog">
+    <form method="dialog" id="urlForm">
+      <h3>Load Image from URL</h3>
+      <p>Paste a direct link to any PNG, JPG, GIF, or WebP image.</p>
+      <input type="url" id="urlInput" placeholder="https://example.com/sprite.png" required>
+      <div class="dialog-actions">
+        <button type="button" id="urlCancelBtn" class="btn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Load Image</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="../shared/palettes.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="../shared/bead-engine.js"></script>
+  <script src="../shared/zip.js"></script>
+  <script src="../shared/exporter.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

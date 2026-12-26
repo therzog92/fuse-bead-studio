@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fuse Bead Studio</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <img src="../icons/icon-48.png" width="24" height="24" alt="Fuse Bead Studio icon">
+      <div>
+        <h1>Fuse Bead Studio</h1>
+        <p>Google Images side-by-side renderer</p>
+      </div>
+    </div>
+    <label class="switch" title="Toggle renders on Google Images">
+      <input type="checkbox" id="enabledToggle">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <form id="searchForm" class="search-row">
+    <input type="search" id="searchInput" placeholder="Search Google Images (e.g. kirby pixel art)…">
+    <button type="submit" class="btn-secondary">Go</button>
+  </form>
+
+  <section class="card">
+    <div class="row-2">
+      <label class="field">
+        <span>Board Size</span>
+        <select id="boardPreset"></select>
+      </label>
+      <label class="field">
+        <span>Custom W × H</span>
+        <div class="wh-pair">
+          <input type="number" id="boardW" min="5" max="150" aria-label="Board width">
+          <span>×</span>
+          <input type="number" id="boardH" min="5" max="150" aria-label="Board height">
+        </div>
+      </label>
+    </div>
+
+    <div class="row-2">
+      <label class="field">
+        <span>Max Boards</span>
+        <select id="maxBoards">
+          <option value="1">1 (Single)</option>
+          <option value="2">2 (Pair)</option>
+          <option value="3">3 Boards</option>
+          <option value="4">4 (Quadrants)</option>
+          <option value="6">6 (3×2)</option>
+          <option value="9">9 (3×3)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Layout</span>
+        <select id="boardLayout">
+          <option value="auto">Auto-Fit</option>
+          <option value="1x1">1×1 Single</option>
+          <option value="2x1">2×1 Pair (L/R)</option>
+          <option value="1x2">1×2 Pair (T/B)</option>
+          <option value="2x2">2×2 Quadrants</option>
+          <option value="3x2">3×2 (6 Boards)</option>
+          <option value="2x3">2×3 (6 Boards)</option>
+          <option value="3x3">3×3 (9 Boards)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row-2">
+      <label class="field">
+        <span>Palette</span>
+        <select id="paletteId"></select>
+      </label>
+      <label class="field">
+        <span>Dithering</span>
+        <select id="dither">
+          <option value="none">Solid (Clean)</option>
+          <option value="floyd">Floyd-Steinberg</option>
+          <option value="bayer">Bayer 4×4</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row-2">
+      <label class="field">
+        <span>View Mode</span>
+        <select id="viewMode">
+          <option value="split">Side-by-Side (Split)</option>
+          <option value="expanded">Wide Pair</option>
+          <option value="beads-only">Beads Only</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Bead Style</span>
+        <select id="beadStyle">
+          <option value="round">Round (Hollow)</option>
+          <option value="square">Square Pixel</option>
+          <option value="flat">Flat Dots</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toggles">
+      <label class="check">
+        <input type="checkbox" id="bgRemove">
+        <span>Remove solid BG</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="trimMargin">
+        <span>Trim empty border</span>
+      </label>
+    </div>
+  </section>
+
+  <div class="footer-actions">
+    <button type="button" id="openStudioBtn" class="btn-primary">Open Pattern Studio</button>
+    <div class="hint" id="statusHint">Changes sync live to open Google Images tabs.</div>
+  </div>
+
+  <script src="../shared/palettes.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

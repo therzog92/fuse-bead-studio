@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Fuse Bead Studio",
+  "version": "1.0.0",
+  "description": "Shows live fuse bead renders right beside Google Images results. Target your pegboard size, stitch multiple boards, and save patterns as quadrants, pairs, or ZIP bundles.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Fuse Bead Studio",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.google.com/*",
+    "https://www.google.ca/*",
+    "https://www.google.co.uk/*",
+    "https://www.google.com.au/*",
+    "https://encrypted-tbn0.gstatic.com/*",
+    "https://*.googleusercontent.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.ca/search*",
+        "https://www.google.co.uk/search*",
+        "https://www.google.com.au/search*",
+        "https://www.google.com/imghp*"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "js": [
+        "shared/palettes.js",
+        "shared/storage.js",
+        "shared/bead-engine.js",
+        "shared/zip.js",
+        "shared/exporter.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
