@@ -2,6 +2,14 @@
 
 A Manifest V3 **Chrome Extension** (plus standalone static **Web App** compatible with Synology NAS Web Station) that puts a live fuse bead render **right beside every Google Images search result**.
 
+## Screenshots
+
+### Side-by-Side Google Images Renders
+![Side-by-side fuse bead renders next to Google Images results](screenshots/side-by-side.jpg)
+
+### Floating Control Bar & Multi-Board Stitching (`52×52` · `Mini 221`)
+![Floating toolbar with custom 52x52 board, Mini 221 palette, and per-image badges](screenshots/floating-toolbar.jpg)
+
 ## Features
 
 - **Side-by-Side Google Images Renders**
