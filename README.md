@@ -10,11 +10,8 @@ A Manifest V3 **Chrome Extension** (plus standalone static **Web App** compatibl
 ### Split Boards / Quadrants & Pairs Output
 ![Fuse Bead Studio Boards and Splits tab showing 2x2 quadrants](screenshots/studio-splits.png)
 
-### Side-by-Side Google Images Renders
-![Side-by-side fuse bead renders next to Google Images results](screenshots/side-by-side.jpg)
-
-### Floating Control Bar & Multi-Board Stitching (`52×52` · `Mini 221`)
-![Floating toolbar with custom 52x52 board, Mini 221 palette, and per-image badges](screenshots/floating-toolbar.jpg)
+### Side-by-Side Google Images Renders (`52×52`)
+![Side-by-side fuse bead renders on Google Images](screenshots/google-images.png)
 
 ## Features
 
